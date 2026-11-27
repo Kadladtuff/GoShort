@@ -4,6 +4,8 @@ GoShort! is a desktop shortcuts app. The Windows build wraps the existing app in
 
 Click **Browser** in Quick launch to open the vertical chooser. Select Google, Bing, DuckDuckGo, Yahoo, Brave Search, or Ecosia; that engine is remembered and used when you press Enter in the search field. In the Windows app, a separate **Browser apps** list offers Firefox and Microsoft Edge only when they are detected as installed.
 
+Drag the GoShort robot to move it; its position is saved on this device. Click or tap the robot to open help for keyboard shortcuts and adding or removing Quick Launch websites.
+
 The approved GoShort! mark is used for the browser favicon and Windows app/installer icon. Open Graph and Twitter preview metadata use `assets/goshort-social.png`; for hosted link previews, point those image fields at its absolute public HTTPS URL. Google chooses when and how to show a favicon in search results, so appearance is not immediate or guaranteed.
 
 ## Run from source

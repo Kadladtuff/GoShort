@@ -1,6 +1,6 @@
 {
   "name": "goshort",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A desktop home for your favorite shortcuts.",
   "private": true,
   "main": "main.cjs",

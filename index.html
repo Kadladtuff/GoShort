@@ -103,6 +103,53 @@
       overflow: visible;
       animation: bot-jump 3.2s ease-in-out infinite;
     }
+    .robot-control {
+      position: relative;
+      flex: none;
+      width: 90px;
+      height: 110px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      z-index: 20;
+    }
+    .robot-control:focus-visible {
+      outline: 2px solid #65e0c2;
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+    .robot-control.is-dragging { cursor: grabbing; }
+    .robot-control.is-held .goshort-bot {
+      animation: robot-held-flight 650ms ease-in-out infinite alternate;
+    }
+    @keyframes robot-held-flight {
+      from { transform: translateY(2px) rotate(-3deg); }
+      to { transform: translateY(-7px) rotate(3deg); }
+    }
+    .robot-help-dialog {
+      box-sizing: border-box;
+      width: min(360px, calc(100% - 32px));
+      max-height: min(540px, calc(100% - 32px));
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #39445a;
+      border-radius: 16px;
+      background: #171e2c;
+      color: #f4f6fb;
+    }
+    .robot-help-dialog::backdrop { background: rgb(5 10 20 / 72%); }
+    .robot-help-dialog h2 { margin: 0; font-size: 20px; }
+    .robot-help-choices { display: grid; gap: 8px; margin-top: 16px; }
+    .robot-help-answer { min-height: 3em; margin: 14px 0 0; color: #65e0c2; }
+    .robot-help-dialog .dialog-close {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 20px;
+    }
     .bot-arm-left, .bot-wave-arm, .bot-leg-left, .bot-leg-right {
       transform-box: fill-box;
       animation-duration: 3.2s;
@@ -207,9 +254,10 @@
       .page-heading { gap: 10px; }
       .page-heading h1 { font-size: clamp(24px, 8vw, 36px); }
       .goshort-bot { width: 74px; height: 91px; }
+      .robot-control { width: 74px; height: 91px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .goshort-bot, .bot-arm-left, .bot-wave-arm, .bot-leg-left, .bot-leg-right, .bot-eyes-open, .bot-eyes-happy { animation: none; }
+      .goshort-bot, .bot-arm-left, .bot-wave-arm, .bot-leg-left, .bot-leg-right, .bot-eyes-open, .bot-eyes-happy, .robot-control.is-held .goshort-bot { animation: none; }
     }
     main {
       max-width: 850px;
@@ -334,6 +382,7 @@
         <h1><span data-i18n="welcomePrefix">Welcome to </span><span class="accent brand-name" data-i18n="welcomeBrand">GoShort!</span><span class="accent" data-i18n="welcomeSuffix"></span></h1>
         <p data-i18n="tagline">Your favorite shortcuts, all in one place.</p>
       </div>
+      <button id="robotControl" class="robot-control" type="button" aria-haspopup="dialog" aria-controls="robotHelpDialog" aria-label="GoShort helper robot" data-i18n-aria-label="robotHelpOpen">
       <svg class="goshort-bot" viewBox="0 0 112 136" role="img" aria-label="GoShort! robot">
           <g class="bot-arm-left">
             <rect x="10" y="77" width="25" height="14" rx="7" fill="#fff" stroke="#159b83" stroke-width="2.5"/>
@@ -366,6 +415,7 @@
         <text x="56" y="91" text-anchor="middle" fill="#159b83" font-size="10" font-weight="900">Go</text>
         <text x="56" y="104" text-anchor="middle" fill="#159b83" font-size="9" font-weight="900">short!</text>
       </svg>
+      </button>
     </div>
 
     <input data-i18n-placeholder="searchPlaceholder" placeholder="Search shortcuts and apps..." />
@@ -432,6 +482,19 @@
           <button id="submitShortcut" type="submit" data-i18n="add">Add</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog id="robotHelpDialog" class="robot-help-dialog" aria-labelledby="robotHelpTitle">
+      <div class="browser-dialog-header">
+        <h2 id="robotHelpTitle" data-i18n="robotHelpQuestion">What do you need help with?</h2>
+        <button id="closeRobotHelp" class="dialog-close" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
+      </div>
+      <div class="robot-help-choices" role="group" aria-label="Help topics" data-i18n-aria-label="robotHelpTopics">
+        <button type="button" data-help-topic="keyboard" data-i18n="robotHelpKeyboard">Using keyboard shortcuts</button>
+        <button type="button" data-help-topic="add" data-i18n="robotHelpAdd">Adding a Quick Launch website</button>
+        <button type="button" data-help-topic="remove" data-i18n="robotHelpRemove">Removing a Quick Launch website</button>
+      </div>
+      <p id="robotHelpAnswer" class="robot-help-answer" aria-live="polite"></p>
     </dialog>
 
     <section>
@@ -536,7 +599,16 @@
       invalidAddress: "Please enter a valid website address.",
       httpOnly: "Please use an http or https website.",
       removeName: "Type the name of the shortcut to remove:",
-      notFound: "No custom shortcut with that name was found."
+      notFound: "No custom shortcut with that name was found.",
+      robotHelpOpen: "GoShort helper robot. Drag to move; click for help.",
+      robotHelpQuestion: "What do you need help with?",
+      robotHelpTopics: "Help topics",
+      robotHelpKeyboard: "Using keyboard shortcuts",
+      robotHelpAdd: "Adding a Quick Launch website",
+      robotHelpRemove: "Removing a Quick Launch website",
+      robotAnswerKeyboard: "Press a shortcut button to copy its keys, then use that key combination. For websites, hold Ctrl+Alt and press the letter or number shown.",
+      robotAnswerAdd: "Choose + Add in Quick Launch, enter a name and website address, then submit. Use a site like example.com or a full https:// address.",
+      robotAnswerRemove: "Choose - Remove in Quick Launch, enter the website shortcut's name, then submit."
     },
     es: {
       language: "Idioma",
@@ -582,7 +654,16 @@
       invalidAddress: "Introduce una dirección web válida.",
       httpOnly: "Usa una dirección web http o https.",
       removeName: "Escribe el nombre del acceso directo que quieres quitar:",
-      notFound: "No se encontró ningún acceso directo personalizado con ese nombre."
+      notFound: "No se encontró ningún acceso directo personalizado con ese nombre.",
+      robotHelpOpen: "Robot de ayuda de GoShort. Arrástralo para moverlo; haz clic para obtener ayuda.",
+      robotHelpQuestion: "¿Con qué necesitas ayuda?",
+      robotHelpTopics: "Temas de ayuda",
+      robotHelpKeyboard: "Usar atajos de teclado",
+      robotHelpAdd: "Añadir un sitio web a Acceso rápido",
+      robotHelpRemove: "Quitar un sitio web de Acceso rápido",
+      robotAnswerKeyboard: "Pulsa un botón de atajo para copiar sus teclas y luego usa esa combinación. Para sitios web, mantén Ctrl+Alt y pulsa la letra o el número indicado.",
+      robotAnswerAdd: "Pulsa + Añadir en Acceso rápido, escribe un nombre y una dirección web y envíalos. Puedes usar example.com o una dirección completa https://.",
+      robotAnswerRemove: "Pulsa - Quitar en Acceso rápido, escribe el nombre del acceso directo del sitio web y envíalo."
     },
     fr: {
       language: "Langue",
@@ -628,7 +709,16 @@
       invalidAddress: "Veuillez saisir une adresse web valide.",
       httpOnly: "Veuillez utiliser une adresse web http ou https.",
       removeName: "Saisissez le nom du raccourci à supprimer :",
-      notFound: "Aucun raccourci personnalisé portant ce nom n’a été trouvé."
+      notFound: "Aucun raccourci personnalisé portant ce nom n’a été trouvé.",
+      robotHelpOpen: "Robot d’aide GoShort. Faites-le glisser pour le déplacer ; cliquez pour obtenir de l’aide.",
+      robotHelpQuestion: "De quoi avez-vous besoin ?",
+      robotHelpTopics: "Sujets d’aide",
+      robotHelpKeyboard: "Utiliser les raccourcis clavier",
+      robotHelpAdd: "Ajouter un site au Lancement rapide",
+      robotHelpRemove: "Supprimer un site du Lancement rapide",
+      robotAnswerKeyboard: "Cliquez sur un bouton de raccourci pour copier ses touches, puis utilisez cette combinaison. Pour les sites, maintenez Ctrl+Alt et appuyez sur la lettre ou le chiffre indiqué.",
+      robotAnswerAdd: "Cliquez sur + Ajouter dans Lancement rapide, saisissez un nom et une adresse Web, puis validez. Utilisez example.com ou une adresse complète en https://.",
+      robotAnswerRemove: "Cliquez sur - Supprimer dans Lancement rapide, saisissez le nom du raccourci du site, puis validez."
     },
     ar: {
       language: "اللغة",
@@ -674,7 +764,16 @@
       invalidAddress: "يرجى إدخال عنوان موقع إلكتروني صالح.",
       httpOnly: "يرجى استخدام عنوان يبدأ بـ http أو https.",
       removeName: "اكتب اسم الاختصار الذي تريد إزالته:",
-      notFound: "لم يتم العثور على اختصار مخصص بهذا الاسم."
+      notFound: "لم يتم العثور على اختصار مخصص بهذا الاسم.",
+      robotHelpOpen: "روبوت مساعدة GoShort. اسحبه لتحريكه، وانقر لعرض المساعدة.",
+      robotHelpQuestion: "ما الذي تحتاج إلى مساعدة فيه؟",
+      robotHelpTopics: "مواضيع المساعدة",
+      robotHelpKeyboard: "استخدام اختصارات لوحة المفاتيح",
+      robotHelpAdd: "إضافة موقع إلى التشغيل السريع",
+      robotHelpRemove: "إزالة موقع من التشغيل السريع",
+      robotAnswerKeyboard: "انقر على زر الاختصار لنسخ مفاتيحه، ثم استخدم مجموعة المفاتيح. للمواقع، اضغط Ctrl+Alt مع الحرف أو الرقم المعروض.",
+      robotAnswerAdd: "انقر على + إضافة ضمن التشغيل السريع، وأدخل اسمًا وعنوان موقع، ثم أرسل النموذج. يمكنك استخدام example.com أو عنوانًا كاملًا يبدأ بـ https://.",
+      robotAnswerRemove: "انقر على - إزالة ضمن التشغيل السريع، وأدخل اسم اختصار الموقع، ثم أرسل النموذج."
     },
     de: {
       language: "Sprache",
@@ -720,7 +819,16 @@
       invalidAddress: "Bitte eine gültige Webadresse eingeben.",
       httpOnly: "Bitte eine http- oder https-Webadresse verwenden.",
       removeName: "Namen der zu entfernenden Verknüpfung eingeben:",
-      notFound: "Keine benutzerdefinierte Verknüpfung mit diesem Namen gefunden."
+      notFound: "Keine benutzerdefinierte Verknüpfung mit diesem Namen gefunden.",
+      robotHelpOpen: "GoShort-Hilferoboter. Zum Verschieben ziehen, für Hilfe anklicken.",
+      robotHelpQuestion: "Wobei brauchst du Hilfe?",
+      robotHelpTopics: "Hilfethemen",
+      robotHelpKeyboard: "Tastenkombinationen verwenden",
+      robotHelpAdd: "Website zum Schnellstart hinzufügen",
+      robotHelpRemove: "Website aus dem Schnellstart entfernen",
+      robotAnswerKeyboard: "Klicke auf eine Tastenkombination, um die Tasten zu kopieren, und verwende dann diese Kombination. Für Websites Ctrl+Alt gedrückt halten und den angezeigten Buchstaben oder die Zahl drücken.",
+      robotAnswerAdd: "Klicke im Schnellstart auf + Hinzufügen, gib einen Namen und eine Website-Adresse ein und bestätige. Verwende example.com oder eine vollständige https://-Adresse.",
+      robotAnswerRemove: "Klicke im Schnellstart auf - Entfernen, gib den Namen der Website-Verknüpfung ein und bestätige."
     },
     tr: {
       language: "Dil",
@@ -766,7 +874,16 @@
       invalidAddress: "Lütfen geçerli bir web adresi gir.",
       httpOnly: "Lütfen http veya https web adresi kullan.",
       removeName: "Kaldırmak istediğin kısayolun adını yaz:",
-      notFound: "Bu ada sahip özel bir kısayol bulunamadı."
+      notFound: "Bu ada sahip özel bir kısayol bulunamadı.",
+      robotHelpOpen: "GoShort yardım robotu. Taşımak için sürükle, yardım için tıkla.",
+      robotHelpQuestion: "Hangi konuda yardıma ihtiyacın var?",
+      robotHelpTopics: "Yardım konuları",
+      robotHelpKeyboard: "Klavye kısayollarını kullanma",
+      robotHelpAdd: "Hızlı Başlat'a web sitesi ekleme",
+      robotHelpRemove: "Hızlı Başlat'tan web sitesi kaldırma",
+      robotAnswerKeyboard: "Tuşları kopyalamak için kısayol düğmesine tıkla, ardından bu tuş birleşimini kullan. Web siteleri için Ctrl+Alt tuşlarını basılı tutup gösterilen harf veya sayıya bas.",
+      robotAnswerAdd: "Hızlı Başlat'ta + Ekle'ye tıkla, bir ad ve web sitesi adresi girip gönder. example.com veya https:// ile başlayan tam bir adres kullanabilirsin.",
+      robotAnswerRemove: "Hızlı Başlat'ta - Kaldır'a tıkla, web sitesi kısayolunun adını girip gönder."
     }
   };
   const languageSelect = document.querySelector("#languageSelect");
@@ -989,6 +1106,161 @@
   });
 
   updateSearchEngineSelection();
+
+  const robotControl = document.querySelector("#robotControl");
+  const robotHelpDialog = document.querySelector("#robotHelpDialog");
+  const robotHelpAnswer = document.querySelector("#robotHelpAnswer");
+  const robotPositionStorageKey = "goshort-robot-position";
+  let robotPointer = null;
+  let suppressRobotClickUntil = 0;
+
+  function clampRobotPosition(left, top) {
+    const maxLeft = Math.max(0, window.innerWidth - robotControl.offsetWidth);
+    const maxTop = Math.max(0, window.innerHeight - robotControl.offsetHeight);
+    return {
+      left: Math.min(Math.max(0, left), maxLeft),
+      top: Math.min(Math.max(0, top), maxTop)
+    };
+  }
+
+  function saveRobotPosition() {
+    const bounds = robotControl.getBoundingClientRect();
+    const maxLeft = Math.max(1, window.innerWidth - bounds.width);
+    const maxTop = Math.max(1, window.innerHeight - bounds.height);
+    localStorage.setItem(robotPositionStorageKey, JSON.stringify({
+      x: bounds.left / maxLeft,
+      y: bounds.top / maxTop
+    }));
+  }
+
+  function restoreRobotPosition() {
+    const savedPosition = localStorage.getItem(robotPositionStorageKey);
+    if (!savedPosition) return;
+
+    try {
+      const position = JSON.parse(savedPosition);
+      if (!Number.isFinite(position.x) || !Number.isFinite(position.y)) return;
+      const clamped = clampRobotPosition(
+        position.x * Math.max(0, window.innerWidth - robotControl.offsetWidth),
+        position.y * Math.max(0, window.innerHeight - robotControl.offsetHeight)
+      );
+      Object.assign(robotControl.style, {
+        position: "fixed",
+        left: `${clamped.left}px`,
+        top: `${clamped.top}px`,
+        right: "auto",
+        bottom: "auto",
+        zIndex: "999"
+      });
+    } catch (error) {
+      console.error("Could not restore robot position:", error);
+    }
+  }
+
+  restoreRobotPosition();
+
+  robotControl.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || robotHelpDialog.open) return;
+
+    const bounds = robotControl.getBoundingClientRect();
+    robotPointer = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      initialLeft: bounds.left,
+      initialTop: bounds.top,
+      dragging: false
+    };
+    robotControl.classList.add("is-held");
+    if (event.isTrusted) robotControl.setPointerCapture(event.pointerId);
+  });
+
+  robotControl.addEventListener("pointermove", event => {
+    if (!robotPointer || event.pointerId !== robotPointer.id) return;
+
+    const deltaX = event.clientX - robotPointer.startX;
+    const deltaY = event.clientY - robotPointer.startY;
+    if (!robotPointer.dragging && Math.hypot(deltaX, deltaY) < 6) return;
+
+    if (!robotPointer.dragging) {
+      robotPointer.dragging = true;
+      robotControl.classList.add("is-dragging");
+      Object.assign(robotControl.style, {
+        position: "fixed",
+        left: `${robotPointer.initialLeft}px`,
+        top: `${robotPointer.initialTop}px`,
+        right: "auto",
+        bottom: "auto",
+        zIndex: "999"
+      });
+    }
+
+    const clamped = clampRobotPosition(
+      robotPointer.initialLeft + deltaX,
+      robotPointer.initialTop + deltaY
+    );
+    robotControl.style.left = `${clamped.left}px`;
+    robotControl.style.top = `${clamped.top}px`;
+  });
+
+  function finishRobotPointer(event) {
+    if (!robotPointer || event.pointerId !== robotPointer.id) return;
+    const wasDragging = robotPointer.dragging;
+    robotPointer = null;
+    robotControl.classList.remove("is-held");
+    robotControl.classList.remove("is-dragging");
+    if (wasDragging) {
+      saveRobotPosition();
+      suppressRobotClickUntil = Date.now() + 300;
+    }
+  }
+
+  robotControl.addEventListener("pointerup", finishRobotPointer);
+  robotControl.addEventListener("pointercancel", finishRobotPointer);
+  robotControl.addEventListener("click", event => {
+    if (event.detail > 0 && Date.now() < suppressRobotClickUntil) {
+      event.preventDefault();
+      return;
+    }
+    suppressRobotClickUntil = 0;
+    robotHelpAnswer.textContent = "";
+    delete robotHelpAnswer.dataset.i18n;
+    robotHelpDialog.showModal();
+    robotHelpDialog.querySelector("[data-help-topic]").focus();
+  });
+
+  robotHelpDialog.querySelectorAll("[data-help-topic]").forEach(button => {
+    button.addEventListener("click", () => {
+      const answerKey = `robotAnswer${button.dataset.helpTopic[0].toUpperCase()}${button.dataset.helpTopic.slice(1)}`;
+      robotHelpAnswer.dataset.i18n = answerKey;
+      robotHelpAnswer.textContent = translate(answerKey);
+    });
+  });
+
+  document.querySelector("#closeRobotHelp").addEventListener("click", () => {
+    robotHelpDialog.close();
+  });
+  robotHelpDialog.addEventListener("click", event => {
+    const bounds = robotHelpDialog.getBoundingClientRect();
+    const clickedBackdrop =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+    if (clickedBackdrop) robotHelpDialog.close();
+  });
+  robotHelpDialog.addEventListener("close", () => {
+    robotControl.focus({ preventScroll: true });
+  });
+
+  window.addEventListener("resize", () => {
+    if (robotControl.style.position !== "fixed") return;
+    const bounds = robotControl.getBoundingClientRect();
+    const clamped = clampRobotPosition(bounds.left, bounds.top);
+    robotControl.style.left = `${clamped.left}px`;
+    robotControl.style.top = `${clamped.top}px`;
+    saveRobotPosition();
+  });
 
   document.querySelectorAll("section:last-of-type button").forEach(button => {
     button.addEventListener("click", async () => {
