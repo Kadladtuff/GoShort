@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <circle cx="128" cy="128" r="128" fill="#fff"/>
+  <circle cx="128" cy="128" r="119" fill="#071a2b"/>
+  <circle cx="128" cy="128" r="100" fill="#fff"/>
+  <g fill="#159b83" font-family="Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+    <text x="112" y="119" font-size="52">Go</text>
+    <text x="139" y="164" font-size="42">short!</text>
+  </g>
+</svg>

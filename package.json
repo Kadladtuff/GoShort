@@ -1,0 +1,61 @@
+{
+  "name": "goshort",
+  "version": "1.0.1",
+  "description": "A desktop home for your favorite shortcuts.",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.goshort.desktop",
+    "productName": "GoShort!",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "favicon.ico",
+      "assets/**"
+    ],
+    "publish": [],
+    "win": {
+      "icon": "assets/goshort.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "installerIcon": "assets/goshort.ico",
+      "uninstallerIcon": "assets/goshort.ico",
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GoShort!",
+      "artifactName": "GoShort-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "GoShort-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

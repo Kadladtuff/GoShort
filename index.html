@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <title>GoShort!</title>
+  <meta name="description" content="Your favorite GoShort! shortcuts, all in one place.">
+  <meta name="theme-color" content="#101522">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/goshort.svg">
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/goshort-icon.png">
+  <link rel="apple-touch-icon" href="./assets/goshort-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GoShort!">
+  <meta property="og:description" content="Your favorite shortcuts, all in one place.">
+  <meta property="og:image" content="./assets/goshort-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GoShort! logo on a dark background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoShort!">
+  <meta name="twitter:description" content="Your favorite shortcuts, all in one place.">
+  <meta name="twitter:image" content="./assets/goshort-social.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #101522;
+      color: #f4f6fb;
+      font-family: Arial, sans-serif;
+    }
+    #viewport-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1000;
+      pointer-events: none;
+      transform: none !important;
+    }
+    .brand-logo {
+      position: absolute !important;
+      top: 20px !important;
+      right: 20px !important;
+      left: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      translate: none !important;
+      animation: none !important;
+      transition: none !important;
+      z-index: 1;
+      box-sizing: border-box;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid #071a2b;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #fff;
+      background: #fff;
+      color: #159b83;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1;
+      -webkit-text-stroke: 0.4px #159b83;
+    }
+    .brand-logo span:first-child { transform: translateX(-7px); }
+    .brand-logo span:last-child {
+      margin-top: 3px;
+      font-size: 18px;
+      transform: translateX(5px);
+    }
+    .page-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .page-heading h1 { margin: 0 0 8px; }
+    .page-heading p { margin: 0; }
+    .brand-name {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .language-picker {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin: -12px 0 20px;
+      color: #aab3c5;
+      font-size: 14px;
+    }
+    .language-picker select {
+      padding: 8px 10px;
+      border: 1px solid #39445a;
+      border-radius: 8px;
+      background: #222c3e;
+      color: #f4f6fb;
+      font: inherit;
+    }
+    .goshort-bot {
+      flex: none;
+      width: 90px;
+      height: 110px;
+      overflow: visible;
+      animation: bot-jump 3.2s ease-in-out infinite;
+    }
+    .bot-arm-left, .bot-wave-arm, .bot-leg-left, .bot-leg-right {
+      transform-box: fill-box;
+      animation-duration: 3.2s;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .bot-arm-left {
+      transform-origin: 88% 50%;
+      transform: rotate(-45deg);
+      animation-name: bot-left-arm;
+    }
+    .bot-wave-arm {
+      transform-origin: 12% 50%;
+      transform: rotate(45deg);
+      animation-name: bot-right-arm;
+    }
+    .bot-leg-left {
+      transform-origin: 50% 14%;
+      transform: rotate(0deg);
+      animation-name: bot-left-leg;
+    }
+    .bot-leg-right {
+      transform-origin: 50% 14%;
+      transform: rotate(0deg);
+      animation-name: bot-right-leg;
+    }
+    .bot-eyes-open {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bot-blink 4.2s ease-in-out infinite, bot-open-expression 3.2s ease-in-out infinite;
+    }
+    .bot-eyes-happy {
+      opacity: 0;
+      animation: bot-happy-expression 3.2s ease-in-out infinite;
+    }
+    @keyframes bot-jump {
+      0%, 62%, 100% { transform: translateY(0); }
+      70% { transform: translateY(-13px); }
+      76% { transform: translateY(0); }
+      80% { transform: translateY(-5px); }
+      84% { transform: translateY(0); }
+    }
+    @keyframes bot-left-arm {
+      0%, 62%, 100% { transform: rotate(-45deg); }
+      70%, 73% { transform: rotate(45deg); }
+      76%, 80% { transform: rotate(-45deg); }
+      82% { transform: rotate(30deg); }
+      84% { transform: rotate(-45deg); }
+    }
+    @keyframes bot-right-arm {
+      0%, 62%, 100% { transform: rotate(45deg); }
+      70% { transform: rotate(-45deg); }
+      72% { transform: rotate(-58deg); }
+      74% { transform: rotate(-34deg); }
+      76%, 80% { transform: rotate(45deg); }
+      81% { transform: rotate(-56deg); }
+      82% { transform: rotate(-34deg); }
+      84% { transform: rotate(45deg); }
+    }
+    @keyframes bot-left-leg {
+      0%, 62%, 100% { transform: rotate(0deg); }
+      70%, 73% { transform: rotate(35deg); }
+      76%, 80% { transform: rotate(0deg); }
+      82% { transform: rotate(22deg); }
+      84% { transform: rotate(0deg); }
+    }
+    @keyframes bot-right-leg {
+      0%, 62%, 100% { transform: rotate(0deg); }
+      70%, 73% { transform: rotate(-35deg); }
+      76%, 80% { transform: rotate(0deg); }
+      82% { transform: rotate(-22deg); }
+      84% { transform: rotate(0deg); }
+    }
+    @keyframes bot-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94%, 96% { transform: scaleY(0.12); }
+    }
+    @keyframes bot-open-expression {
+      0%, 62%, 100% { opacity: 1; }
+      70%, 73% { opacity: 0; }
+      76%, 80% { opacity: 1; }
+      82% { opacity: 0; }
+      84% { opacity: 1; }
+    }
+    @keyframes bot-happy-expression {
+      0%, 62%, 100% { opacity: 0; }
+      70%, 73% { opacity: 1; }
+      76%, 80% { opacity: 0; }
+      82% { opacity: 1; }
+      84% { opacity: 0; }
+    }
+    @media (max-width: 520px) {
+      .brand-logo {
+        top: 12px !important;
+        right: 12px !important;
+        width: 88px;
+        height: 88px;
+        border-width: 7px;
+        font-size: 19px;
+      }
+      .brand-logo span:last-child { font-size: 15px; }
+      .page-heading { gap: 10px; }
+      .page-heading h1 { font-size: clamp(24px, 8vw, 36px); }
+      .goshort-bot { width: 74px; height: 91px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .goshort-bot, .bot-arm-left, .bot-wave-arm, .bot-leg-left, .bot-leg-right, .bot-eyes-open, .bot-eyes-happy { animation: none; }
+    }
+    main {
+      max-width: 850px;
+      margin: auto;
+    }
+    h1 { font-size: 36px; margin-bottom: 8px; }
+    .accent { color: #65e0c2; }
+    p { color: #aab3c5; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 16px;
+      margin: 24px 0;
+      border: 1px solid #343d50;
+      border-radius: 12px;
+      background: #1a2232;
+      color: white;
+      font-size: 16px;
+    }
+    section {
+      margin-top: 30px;
+      padding: 22px;
+      border: 1px solid #343d50;
+      border-radius: 16px;
+      background: #171e2c;
+    }
+    .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+    .quick-launch-heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .quick-launch-heading h2 { margin: 0; }
+    .quick-launch-help {
+      margin: 0;
+      color: #65e0c2;
+      font-size: 14px;
+    }
+    button {
+      padding: 14px 18px;
+      border: 1px solid #39445a;
+      border-radius: 10px;
+      background: #222c3e;
+      color: white;
+      font-size: 15px;
+    }
+    button span { color: #65e0c2; }
+    .browser-dialog {
+      box-sizing: border-box;
+      width: min(420px, calc(100% - 32px));
+      max-height: min(720px, calc(100% - 32px));
+      padding: 22px;
+      border: 1px solid #39445a;
+      border-radius: 16px;
+      background: #171e2c;
+      color: #f4f6fb;
+    }
+    .browser-dialog, .shortcut-dialog { margin: auto; }
+    .browser-dialog::backdrop, .shortcut-dialog::backdrop { background: rgb(5 10 20 / 72%); }
+    .shortcut-dialog {
+      box-sizing: border-box;
+      width: min(420px, calc(100% - 32px));
+      max-height: min(720px, calc(100% - 32px));
+      padding: 22px;
+      border: 1px solid #39445a;
+      border-radius: 16px;
+      background: #171e2c;
+      color: #f4f6fb;
+    }
+    .shortcut-dialog form { display: grid; gap: 12px; }
+    .shortcut-dialog label { color: #aab3c5; }
+    .shortcut-dialog input {
+      width: 100%;
+      margin: 0;
+    }
+    .shortcut-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .shortcut-dialog-error { margin: 0; color: #ff9a9a; }
+    .shortcut-dialog-error:empty { display: none; }
+    .browser-dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .browser-dialog-header h2 { margin: 0; }
+    .browser-dialog h3 {
+      margin: 18px 0 8px;
+      color: #aab3c5;
+      font-size: 15px;
+    }
+    .browser-choice-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .browser-choice-list button { text-align: start; }
+    .browser-choice-list button[aria-pressed="true"] { border-color: #65e0c2; }
+    .browser-choice-list button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .browser-dialog .dialog-close {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 20px;
+    }
+    .browser-app-status { margin: 8px 0 0; }
+    section:last-of-type button > span:first-child {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport-overlay" aria-hidden="true">
+    <div class="brand-logo" role="img" aria-label="Go short!">
+      <span>Go</span>
+      <span>short!</span>
+    </div>
+  </div>
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1><span data-i18n="welcomePrefix">Welcome to </span><span class="accent brand-name" data-i18n="welcomeBrand">GoShort!</span><span class="accent" data-i18n="welcomeSuffix"></span></h1>
+        <p data-i18n="tagline">Your favorite shortcuts, all in one place.</p>
+      </div>
+      <svg class="goshort-bot" viewBox="0 0 112 136" role="img" aria-label="GoShort! robot">
+          <g class="bot-arm-left">
+            <rect x="10" y="77" width="25" height="14" rx="7" fill="#fff" stroke="#159b83" stroke-width="2.5"/>
+            <rect x="17" y="77" width="4" height="14" rx="2" fill="#159b83"/>
+          </g>
+        <g class="bot-wave-arm">
+            <rect x="77" y="77" width="25" height="14" rx="7" fill="#fff" stroke="#159b83" stroke-width="2.5"/>
+            <rect x="94" y="77" width="4" height="14" rx="2" fill="#159b83"/>
+        </g>
+          <g class="bot-leg-left">
+            <rect x="45" y="108" width="10" height="22" rx="5" fill="#fff" stroke="#159b83" stroke-width="2.5"/>
+            <rect x="46" y="122" width="8" height="3" rx="1.5" fill="#159b83"/>
+          </g>
+          <g class="bot-leg-right">
+            <rect x="57" y="108" width="10" height="22" rx="5" fill="#fff" stroke="#159b83" stroke-width="2.5"/>
+            <rect x="58" y="122" width="8" height="3" rx="1.5" fill="#159b83"/>
+          </g>
+        <circle cx="56" cy="45" r="31" fill="#fff" stroke="#159b83" stroke-width="3"/>
+        <rect x="37" y="29" width="38" height="31" rx="9" fill="#101522"/>
+        <g class="bot-eyes-open" fill="#35d8b8">
+          <ellipse cx="48" cy="41.5" rx="4.5" ry="6"/>
+          <ellipse cx="64" cy="41.5" rx="4.5" ry="6"/>
+        </g>
+        <g class="bot-eyes-happy" fill="none" stroke="#35d8b8" stroke-width="3.5" stroke-linecap="round">
+          <path d="M43 40Q48 48 53 40"/>
+          <path d="M59 40Q64 48 69 40"/>
+        </g>
+        <path d="M51 51Q56 57 61 51" fill="none" stroke="#35d8b8" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="32" y="68" width="48" height="47" rx="15" fill="#fff" stroke="#159b83" stroke-width="3"/>
+        <text x="56" y="91" text-anchor="middle" fill="#159b83" font-size="10" font-weight="900">Go</text>
+        <text x="56" y="104" text-anchor="middle" fill="#159b83" font-size="9" font-weight="900">short!</text>
+      </svg>
+    </div>
+
+    <input data-i18n-placeholder="searchPlaceholder" placeholder="Search shortcuts and apps..." />
+    <div class="language-picker">
+      <label for="languageSelect" data-i18n="language">Language</label>
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </div>
+
+    <section>
+      <div class="quick-launch-heading">
+        <h2 data-i18n="quickLaunch">Quick launch</h2>
+        <p class="quick-launch-help" data-i18n="quickLaunchHint">Add your own website to Quick Launch here!</p>
+      </div>
+      <div class="cards">
+        <button id="browserButton" type="button" aria-haspopup="dialog">🌐 <span data-i18n="browser">Browser</span></button>
+        <button id="addShortcut" type="button">+ <span data-i18n="add">Add</span></button>
+      <button id="removeShortcut" type="button">- <span data-i18n="remove">Remove</span></button>
+      </div>
+    </section>
+
+    <dialog id="browserDialog" class="browser-dialog" aria-labelledby="browserDialogTitle">
+      <div class="browser-dialog-header">
+        <h2 id="browserDialogTitle" data-i18n="browserDialogTitle">Open in browser</h2>
+        <button id="closeBrowserDialog" class="dialog-close" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
+      </div>
+      <h3 data-i18n="searchEnginesHeading">Search engines</h3>
+      <div id="searchEngineOptions" class="browser-choice-list" role="group" aria-label="Choose a search engine" data-i18n-aria-label="chooseSearchEngine">
+        <button type="button" data-search-engine="google" aria-pressed="true">Google</button>
+        <button type="button" data-search-engine="bing" aria-pressed="false">Bing</button>
+        <button type="button" data-search-engine="duckduckgo" aria-pressed="false">DuckDuckGo</button>
+        <button type="button" data-search-engine="yahoo" aria-pressed="false">Yahoo</button>
+        <button type="button" data-search-engine="brave" aria-pressed="false">Brave Search</button>
+        <button type="button" data-search-engine="ecosia" aria-pressed="false">Ecosia</button>
+      </div>
+      <h3 data-i18n="browserAppsHeading">Browser apps</h3>
+      <div id="browserAppOptions" class="browser-choice-list" role="group" aria-label="Choose a browser app" data-i18n-aria-label="chooseBrowserApp"></div>
+      <p id="browserAppStatus" class="browser-app-status" data-i18n="browserAppsWebUnavailable">Browser app selection is available in the GoShort Windows app.</p>
+    </dialog>
+
+    <dialog id="shortcutDialog" class="shortcut-dialog" aria-labelledby="shortcutDialogTitle">
+      <form id="shortcutForm">
+        <div class="browser-dialog-header">
+          <h2 id="shortcutDialogTitle"></h2>
+          <button id="closeShortcutDialog" class="dialog-close" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
+        </div>
+        <div>
+          <label for="shortcutName" data-i18n="shortcutNameLabel">Shortcut name</label>
+          <input id="shortcutName" type="text" autocomplete="off" required>
+        </div>
+        <div id="shortcutAddressField">
+          <label for="shortcutAddress" data-i18n="shortcutAddressLabel">Website address</label>
+          <input id="shortcutAddress" type="text" inputmode="url" autocomplete="url" placeholder="example.com">
+        </div>
+        <p id="shortcutDialogError" class="shortcut-dialog-error" role="alert"></p>
+        <div class="shortcut-dialog-actions">
+          <button id="cancelShortcutDialog" type="button" data-i18n="cancel">Cancel</button>
+          <button id="submitShortcut" type="submit" data-i18n="add">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section>
+      <div class="quick-launch-heading">
+        <h2 data-i18n="keyboardShortcuts">Keyboard shortcuts</h2>
+        <p class="quick-launch-help" data-i18n="keyboardShortcutsHint">Specialised shortcuts to wherever you want!</p>
+      </div>
+      
+
+
+
+      <div class="cards">
+        <button><span>Ctrl + C</span> &nbsp; <span data-i18n="copy">Copy</span></button>
+        <button><span>Ctrl + V</span> &nbsp; <span data-i18n="paste">Paste</span></button>
+        <button><span>Alt + Tab</span> &nbsp; <span data-i18n="switchApps">Switch apps</span></button>
+       
+
+
+<button><span>Ctrl + Alt + G</span> &nbsp; <span data-i18n="googleSearch">Google Search</span></button>
+<button><span>Ctrl + Alt + Y</span> &nbsp; YouTube</button>
+<button><span>Ctrl + Alt + F</span> &nbsp; Facebook</button>
+<button><span>Ctrl + Alt + I</span> &nbsp; Instagram</button>
+<button><span>Ctrl + Alt + C</span> &nbsp; ChatGPT</button>
+<button><span>Ctrl + Alt + X</span> &nbsp; X</button>
+<button><span>Ctrl + Alt + T</span> &nbsp; TikTok</button>
+<button><span>Ctrl + Alt + W</span> &nbsp; WhatsApp</button>
+<button><span>Ctrl + Alt + D</span> &nbsp; Reddit</button>
+<button><span>Ctrl + Alt + K</span> &nbsp; Wikipedia</button>
+<button><span>Ctrl + Alt + A</span> &nbsp; Amazon</button>
+<button><span>Ctrl + Alt + E</span> &nbsp; Gemini</button>
+
+<button><span>Ctrl + Alt + N</span> &nbsp; Netflix</button>
+<button><span>Ctrl + Alt + O</span> &nbsp; Outlook</button>
+<button><span>Ctrl + Alt + L</span> &nbsp; Claude</button>
+
+<button><span>Ctrl + Alt + Q</span> &nbsp; Twitch</button>
+<button><span>Ctrl + Alt + M</span> &nbsp; Microsoft</button>
+<button><span>Ctrl + Alt + U</span> &nbsp; Temu</button>
+<button><span>Ctrl + Alt + R</span> &nbsp; Roblox</button>
+<button><span>Ctrl + Alt + P</span> &nbsp; Prime Video</button>
+<button><span>Ctrl + Alt + B</span> &nbsp; Poki</button>
+
+<button><span>Ctrl + Alt + Z</span> &nbsp; CrazyGames</button>
+<button><span>Ctrl + Alt + S</span> &nbsp; Chess.com</button>
+<button><span>Ctrl + Alt + 1</span> &nbsp; Coolmath Games</button>
+<button><span>Ctrl + Alt + 2</span> &nbsp; Bloxd.io</button> 
+<button><span>Ctrl + Alt + 6</span> Spotify</button>
+<button><span>Ctrl + Alt + 3</span> &nbsp; Bilibili</button>
+<button><span>Ctrl + Alt + 4</span> &nbsp; Apple.com</button>
+<button><span>Ctrl + Alt + 5</span> &nbsp; Samsung.com</button>
+<button><span>Ctrl + Alt + 7</span> &nbsp; ESPN</button>
+<button><span>Ctrl + Alt + 8</span> &nbsp; Canva</button>
+<button><span>Ctrl + Alt + 9</span> &nbsp; GitHub</button>
+<button><span>Ctrl + Alt + H</span> &nbsp; Weather.com</button>
+<button><span>Ctrl + Alt + J</span> &nbsp; TIME</button>
+      </div>
+    </section>
+  </main>
+ <script>
+  const translations = {
+    en: {
+      language: "Language",
+      chooseSearchEngine: "Choose a search engine",
+      chooseBrowserApp: "Choose a browser app",
+      browserDialogTitle: "Open with",
+      searchEnginesHeading: "Search engines",
+      browserAppsHeading: "Browser apps",
+      browserAppsNoneInstalled: "No supported browsers found. Install Firefox or Microsoft Edge to open searches there.",
+      browserAppsWebUnavailable: "Browser app selection is available in the GoShort Windows app.",
+      browserAppsDetectionFailed: "Could not check which browsers are installed.",
+      browserLaunchFailed: "Could not open that browser. It may no longer be installed.",
+      browserNotInstalled: "not installed",
+      close: "Close",
+      welcomePrefix: "Welcome to ",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "",
+      tagline: "Your favorite shortcuts, all in one place.",
+      searchPlaceholder: "Search shortcuts, apps, or the web...",
+      quickLaunch: "Quick launch",
+      addShortcutTitle: "Add a website shortcut",
+      removeShortcutTitle: "Remove a website shortcut",
+      shortcutNameLabel: "Shortcut name",
+      shortcutAddressLabel: "Website address",
+      requiredName: "Enter a shortcut name.",
+      requiredAddress: "Enter a website address.",
+      saveFailed: "Could not save your shortcut. Please try again.",
+      cancel: "Cancel",
+      quickLaunchHint: "Add your own website to Quick Launch here!",
+      keyboardShortcutsHint: "Specialised shortcuts to wherever you want!",
+      browser: "Browser",
+      add: "Add",
+      remove: "Remove",
+      keyboardShortcuts: "Keyboard shortcuts",
+      copy: "Copy",
+      paste: "Paste",
+      switchApps: "Switch apps",
+      googleSearch: "Google Search",
+      copied: "Copied {shortcut} to clipboard!",
+      copyFailed: "Copy didn’t work. You can still read the shortcut on the button.",
+      addName: "What should this shortcut be called?",
+      addAddress: "Enter a website, such as youtube.com:",
+      invalidAddress: "Please enter a valid website address.",
+      httpOnly: "Please use an http or https website.",
+      removeName: "Type the name of the shortcut to remove:",
+      notFound: "No custom shortcut with that name was found."
+    },
+    es: {
+      language: "Idioma",
+      chooseSearchEngine: "Elige un motor de búsqueda",
+      chooseBrowserApp: "Elige una aplicación de navegador",
+      browserDialogTitle: "Abrir con",
+      searchEnginesHeading: "Motores de búsqueda",
+      browserAppsHeading: "Navegadores",
+      browserAppsNoneInstalled: "No se encontraron navegadores compatibles. Instala Firefox o Microsoft Edge para abrir búsquedas allí.",
+      browserAppsWebUnavailable: "La selección de navegadores está disponible en la aplicación GoShort para Windows.",
+      browserAppsDetectionFailed: "No se pudo comprobar qué navegadores están instalados.",
+      browserLaunchFailed: "No se pudo abrir ese navegador. Es posible que ya no esté instalado.",
+      browserNotInstalled: "no instalado",
+      close: "Cerrar",
+      welcomePrefix: "Te damos la bienvenida a ",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "",
+      tagline: "Tus accesos directos favoritos, en un solo lugar.",
+      searchPlaceholder: "Buscar accesos directos, aplicaciones o en la web...",
+      quickLaunch: "Acceso rápido",
+      addShortcutTitle: "Añadir un acceso directo a un sitio web",
+      removeShortcutTitle: "Quitar un acceso directo a un sitio web",
+      shortcutNameLabel: "Nombre del acceso directo",
+      shortcutAddressLabel: "Dirección del sitio web",
+      requiredName: "Escribe un nombre para el acceso directo.",
+      requiredAddress: "Escribe una dirección web.",
+      saveFailed: "No se pudo guardar el acceso directo. Inténtalo de nuevo.",
+      cancel: "Cancelar",
+      quickLaunchHint: "¡Añade tu propio sitio web a Acceso rápido aquí!",
+      keyboardShortcutsHint: "¡Atajos especializados para ir donde quieras!",
+      browser: "Navegador",
+      add: "Añadir",
+      remove: "Quitar",
+      keyboardShortcuts: "Atajos de teclado",
+      copy: "Copiar",
+      paste: "Pegar",
+      switchApps: "Cambiar de aplicación",
+      googleSearch: "Búsqueda de Google",
+      copied: "¡Se copió {shortcut} al portapapeles!",
+      copyFailed: "No se pudo copiar. Aún puedes leer el atajo en el botón.",
+      addName: "¿Cómo quieres llamar a este acceso directo?",
+      addAddress: "Introduce un sitio web, como youtube.com:",
+      invalidAddress: "Introduce una dirección web válida.",
+      httpOnly: "Usa una dirección web http o https.",
+      removeName: "Escribe el nombre del acceso directo que quieres quitar:",
+      notFound: "No se encontró ningún acceso directo personalizado con ese nombre."
+    },
+    fr: {
+      language: "Langue",
+      chooseSearchEngine: "Choisir un moteur de recherche",
+      chooseBrowserApp: "Choisir un navigateur",
+      browserDialogTitle: "Ouvrir avec",
+      searchEnginesHeading: "Moteurs de recherche",
+      browserAppsHeading: "Navigateurs",
+      browserAppsNoneInstalled: "Aucun navigateur compatible trouvé. Installez Firefox ou Microsoft Edge pour y ouvrir les recherches.",
+      browserAppsWebUnavailable: "Le choix du navigateur est disponible dans l’application GoShort pour Windows.",
+      browserAppsDetectionFailed: "Impossible de vérifier les navigateurs installés.",
+      browserLaunchFailed: "Impossible d’ouvrir ce navigateur. Il n’est peut-être plus installé.",
+      browserNotInstalled: "non installé",
+      close: "Fermer",
+      welcomePrefix: "Bienvenue sur ",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "",
+      tagline: "Vos raccourcis préférés, au même endroit.",
+      searchPlaceholder: "Rechercher des raccourcis, des applications ou sur le Web...",
+      quickLaunch: "Lancement rapide",
+      addShortcutTitle: "Ajouter un raccourci de site Web",
+      removeShortcutTitle: "Supprimer un raccourci de site Web",
+      shortcutNameLabel: "Nom du raccourci",
+      shortcutAddressLabel: "Adresse du site Web",
+      requiredName: "Saisissez un nom pour le raccourci.",
+      requiredAddress: "Saisissez une adresse Web.",
+      saveFailed: "Impossible d’enregistrer le raccourci. Réessayez.",
+      cancel: "Annuler",
+      quickLaunchHint: "Ajoutez votre propre site Web au Lancement rapide ici !",
+      keyboardShortcutsHint: "Des raccourcis spécialisés pour aller où vous voulez !",
+      browser: "Navigateur",
+      add: "Ajouter",
+      remove: "Supprimer",
+      keyboardShortcuts: "Raccourcis clavier",
+      copy: "Copier",
+      paste: "Coller",
+      switchApps: "Changer d’application",
+      googleSearch: "Recherche Google",
+      copied: "{shortcut} a été copié dans le presse-papiers !",
+      copyFailed: "La copie a échoué. Le raccourci reste visible sur le bouton.",
+      addName: "Quel nom donner à ce raccourci ?",
+      addAddress: "Saisissez un site web, par exemple youtube.com :",
+      invalidAddress: "Veuillez saisir une adresse web valide.",
+      httpOnly: "Veuillez utiliser une adresse web http ou https.",
+      removeName: "Saisissez le nom du raccourci à supprimer :",
+      notFound: "Aucun raccourci personnalisé portant ce nom n’a été trouvé."
+    },
+    ar: {
+      language: "اللغة",
+      chooseSearchEngine: "اختر محرك بحث",
+      chooseBrowserApp: "اختر متصفحًا",
+      browserDialogTitle: "فتح باستخدام",
+      searchEnginesHeading: "محركات البحث",
+      browserAppsHeading: "تطبيقات المتصفح",
+      browserAppsNoneInstalled: "لم يتم العثور على متصفحات مدعومة. ثبّت Firefox أو Microsoft Edge لفتح عمليات البحث فيهما.",
+      browserAppsWebUnavailable: "اختيار المتصفح متاح في تطبيق GoShort لنظام Windows.",
+      browserAppsDetectionFailed: "تعذّر التحقق من المتصفحات المثبتة.",
+      browserLaunchFailed: "تعذّر فتح هذا المتصفح. ربما لم يعد مثبتًا.",
+      browserNotInstalled: "غير مثبت",
+      close: "إغلاق",
+      welcomePrefix: "مرحبًا بك في ",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "",
+      tagline: "اختصاراتك المفضلة، كلها في مكان واحد.",
+      searchPlaceholder: "ابحث عن الاختصارات والتطبيقات أو في الويب...",
+      quickLaunch: "تشغيل سريع",
+      addShortcutTitle: "إضافة اختصار لموقع إلكتروني",
+      removeShortcutTitle: "إزالة اختصار موقع إلكتروني",
+      shortcutNameLabel: "اسم الاختصار",
+      shortcutAddressLabel: "عنوان الموقع الإلكتروني",
+      requiredName: "أدخل اسمًا للاختصار.",
+      requiredAddress: "أدخل عنوان موقع إلكتروني.",
+      saveFailed: "تعذّر حفظ الاختصار. يرجى المحاولة مرة أخرى.",
+      cancel: "إلغاء",
+      quickLaunchHint: "أضف موقعك الإلكتروني إلى التشغيل السريع من هنا!",
+      keyboardShortcutsHint: "اختصارات مخصصة للوصول إلى أي مكان تريده!",
+      browser: "المتصفح",
+      add: "إضافة",
+      remove: "إزالة",
+      keyboardShortcuts: "اختصارات لوحة المفاتيح",
+      copy: "نسخ",
+      paste: "لصق",
+      switchApps: "التبديل بين التطبيقات",
+      googleSearch: "بحث Google",
+      copied: "تم نسخ {shortcut} إلى الحافظة!",
+      copyFailed: "تعذّر النسخ. يمكنك قراءة الاختصار على الزر.",
+      addName: "ما الاسم الذي تريده لهذا الاختصار؟",
+      addAddress: "أدخل موقعًا إلكترونيًا، مثل youtube.com:",
+      invalidAddress: "يرجى إدخال عنوان موقع إلكتروني صالح.",
+      httpOnly: "يرجى استخدام عنوان يبدأ بـ http أو https.",
+      removeName: "اكتب اسم الاختصار الذي تريد إزالته:",
+      notFound: "لم يتم العثور على اختصار مخصص بهذا الاسم."
+    },
+    de: {
+      language: "Sprache",
+      chooseSearchEngine: "Suchmaschine auswählen",
+      chooseBrowserApp: "Browser-App auswählen",
+      browserDialogTitle: "Öffnen mit",
+      searchEnginesHeading: "Suchmaschinen",
+      browserAppsHeading: "Browser-Apps",
+      browserAppsNoneInstalled: "Keine unterstützten Browser gefunden. Installiere Firefox oder Microsoft Edge, um Suchen dort zu öffnen.",
+      browserAppsWebUnavailable: "Die Browserauswahl ist in der GoShort-Windows-App verfügbar.",
+      browserAppsDetectionFailed: "Installierte Browser konnten nicht überprüft werden.",
+      browserLaunchFailed: "Der Browser konnte nicht geöffnet werden. Möglicherweise ist er nicht mehr installiert.",
+      browserNotInstalled: "nicht installiert",
+      close: "Schließen",
+      welcomePrefix: "Willkommen bei ",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "",
+      tagline: "Deine Lieblingsverknüpfungen an einem Ort.",
+      searchPlaceholder: "Verknüpfungen, Apps oder im Web suchen...",
+      quickLaunch: "Schnellstart",
+      addShortcutTitle: "Website-Verknüpfung hinzufügen",
+      removeShortcutTitle: "Website-Verknüpfung entfernen",
+      shortcutNameLabel: "Name der Verknüpfung",
+      shortcutAddressLabel: "Website-Adresse",
+      requiredName: "Gib einen Namen für die Verknüpfung ein.",
+      requiredAddress: "Gib eine Website-Adresse ein.",
+      saveFailed: "Die Verknüpfung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      cancel: "Abbrechen",
+      quickLaunchHint: "Füge hier deine eigene Website zum Schnellstart hinzu!",
+      keyboardShortcutsHint: "Spezielle Tastenkombinationen für überallhin!",
+      browser: "Browser",
+      add: "Hinzufügen",
+      remove: "Entfernen",
+      keyboardShortcuts: "Tastenkombinationen",
+      copy: "Kopieren",
+      paste: "Einfügen",
+      switchApps: "Apps wechseln",
+      googleSearch: "Google-Suche",
+      copied: "{shortcut} wurde in die Zwischenablage kopiert!",
+      copyFailed: "Kopieren fehlgeschlagen. Die Tastenkombination steht weiterhin auf der Schaltfläche.",
+      addName: "Wie soll diese Verknüpfung heißen?",
+      addAddress: "Website eingeben, z. B. youtube.com:",
+      invalidAddress: "Bitte eine gültige Webadresse eingeben.",
+      httpOnly: "Bitte eine http- oder https-Webadresse verwenden.",
+      removeName: "Namen der zu entfernenden Verknüpfung eingeben:",
+      notFound: "Keine benutzerdefinierte Verknüpfung mit diesem Namen gefunden."
+    },
+    tr: {
+      language: "Dil",
+      chooseSearchEngine: "Bir arama motoru seç",
+      chooseBrowserApp: "Bir tarayıcı uygulaması seç",
+      browserDialogTitle: "Birlikte aç",
+      searchEnginesHeading: "Arama motorları",
+      browserAppsHeading: "Tarayıcı uygulamaları",
+      browserAppsNoneInstalled: "Desteklenen tarayıcı bulunamadı. Aramaları orada açmak için Firefox veya Microsoft Edge'i yükle.",
+      browserAppsWebUnavailable: "Tarayıcı seçimi GoShort Windows uygulamasında kullanılabilir.",
+      browserAppsDetectionFailed: "Yüklü tarayıcılar denetlenemedi.",
+      browserLaunchFailed: "Bu tarayıcı açılamadı. Artık yüklü olmayabilir.",
+      browserNotInstalled: "yüklü değil",
+      close: "Kapat",
+      welcomePrefix: "",
+      welcomeBrand: "GoShort!",
+      welcomeSuffix: "'a hoş geldin",
+      tagline: "En sevdiğin kısayollar, hepsi tek bir yerde.",
+      searchPlaceholder: "Kısayolları, uygulamaları veya web'de ara...",
+      quickLaunch: "Hızlı başlat",
+      addShortcutTitle: "Web sitesi kısayolu ekle",
+      removeShortcutTitle: "Web sitesi kısayolunu kaldır",
+      shortcutNameLabel: "Kısayol adı",
+      shortcutAddressLabel: "Web sitesi adresi",
+      requiredName: "Kısayol için bir ad gir.",
+      requiredAddress: "Bir web sitesi adresi gir.",
+      saveFailed: "Kısayol kaydedilemedi. Lütfen tekrar dene.",
+      cancel: "İptal",
+      quickLaunchHint: "Kendi web siteni Hızlı Başlat'a buradan ekle!",
+      keyboardShortcutsHint: "İstediğin yere ulaşmak için özel kısayollar!",
+      browser: "Tarayıcı",
+      add: "Ekle",
+      remove: "Kaldır",
+      keyboardShortcuts: "Klavye kısayolları",
+      copy: "Kopyala",
+      paste: "Yapıştır",
+      switchApps: "Uygulamalar arasında geçiş yap",
+      googleSearch: "Google'da ara",
+      copied: "{shortcut} panoya kopyalandı!",
+      copyFailed: "Kopyalama başarısız oldu. Kısayolu düğmede görebilirsin.",
+      addName: "Bu kısayola ne ad vermek istersin?",
+      addAddress: "youtube.com gibi bir web sitesi gir:",
+      invalidAddress: "Lütfen geçerli bir web adresi gir.",
+      httpOnly: "Lütfen http veya https web adresi kullan.",
+      removeName: "Kaldırmak istediğin kısayolun adını yaz:",
+      notFound: "Bu ada sahip özel bir kısayol bulunamadı."
+    }
+  };
+  const languageSelect = document.querySelector("#languageSelect");
+  const search = document.querySelector("input");
+  const browserButton = document.querySelector("#browserButton");
+  const browserDialog = document.querySelector("#browserDialog");
+  const searchEngineOptions = document.querySelector("#searchEngineOptions");
+  const browserAppOptions = document.querySelector("#browserAppOptions");
+  const browserAppStatus = document.querySelector("#browserAppStatus");
+  const closeBrowserDialog = document.querySelector("#closeBrowserDialog");
+  const searchEngines = {
+    google: {
+      home: "https://www.google.com/",
+      search: "https://www.google.com/search?q="
+    },
+    bing: {
+      home: "https://www.bing.com/",
+      search: "https://www.bing.com/search?q="
+    },
+    duckduckgo: {
+      home: "https://duckduckgo.com/",
+      search: "https://duckduckgo.com/?q="
+    },
+    yahoo: {
+      home: "https://www.yahoo.com/",
+      search: "https://search.yahoo.com/search?p="
+    },
+    brave: {
+      home: "https://search.brave.com/",
+      search: "https://search.brave.com/search?q="
+    },
+    ecosia: {
+      home: "https://www.ecosia.org/",
+      search: "https://www.ecosia.org/search?q="
+    }
+  };
+  const savedSearchEngine = localStorage.getItem("goshort-search-engine") || "google";
+  let selectedSearchEngine = Object.prototype.hasOwnProperty.call(searchEngines, savedSearchEngine)
+    ? savedSearchEngine
+    : "google";
+  let currentLanguage = "en";
+
+  function translate(key, values = {}) {
+    return translations[currentLanguage][key].replace(/\{(\w+)\}/g, (_, name) => values[name] || "");
+  }
+
+  function applyLanguage(language) {
+    currentLanguage = Object.prototype.hasOwnProperty.call(translations, language) ? language : "en";
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+    languageSelect.value = currentLanguage;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      element.textContent = translate(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      element.placeholder = translate(element.dataset.i18nPlaceholder);
+    });
+    languageSelect.setAttribute("aria-label", translate("language"));
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+      element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+    });
+
+    if (search.value) search.dispatchEvent(new Event("input"));
+  }
+
+  languageSelect.addEventListener("change", () => {
+    currentLanguage = languageSelect.value;
+    localStorage.setItem("goshort-language", currentLanguage);
+    applyLanguage(currentLanguage);
+  });
+
+  const savedLanguage = localStorage.getItem("goshort-language") || "en";
+  applyLanguage(savedLanguage);
+
+  const sections = document.querySelectorAll("section");
+
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase();
+
+    sections.forEach(section => {
+      let visibleButtons = 0;
+
+      section.querySelectorAll("button:not([data-search-engine])").forEach(button => {
+        const matches = button.textContent.toLowerCase().includes(query);
+        button.hidden = !matches;
+        if (matches) visibleButtons++;
+      });
+
+      section.hidden = visibleButtons === 0;
+    });
+  });
+
+  function getSearchUrl(query = "") {
+    const engine = searchEngines[selectedSearchEngine];
+    return query
+      ? engine.search + encodeURIComponent(query)
+      : engine.home;
+  }
+
+  function updateSearchEngineSelection() {
+    searchEngineOptions.querySelectorAll("[data-search-engine]").forEach(button => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.searchEngine === selectedSearchEngine)
+      );
+    });
+  }
+
+  browserButton.addEventListener("click", () => {
+    browserDialog.showModal();
+  });
+
+  closeBrowserDialog.addEventListener("click", () => browserDialog.close());
+
+  browserDialog.addEventListener("click", event => {
+    const bounds = browserDialog.getBoundingClientRect();
+    const clickedBackdrop =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+    if (clickedBackdrop) browserDialog.close();
+  });
+
+  searchEngineOptions.querySelectorAll("[data-search-engine]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedSearchEngine = button.dataset.searchEngine;
+      localStorage.setItem("goshort-search-engine", selectedSearchEngine);
+      updateSearchEngineSelection();
+      browserDialog.close();
+      window.open(getSearchUrl(search.value.trim()), "_blank", "noopener,noreferrer");
+    });
+  });
+
+  function setBrowserAppStatus(key) {
+    browserAppStatus.dataset.i18n = key;
+    browserAppStatus.textContent = translate(key);
+    browserAppStatus.hidden = false;
+  }
+
+  async function loadAvailableBrowserApps() {
+    const browserLabels = { firefox: "Firefox", edge: "Microsoft Edge" };
+    browserAppOptions.replaceChildren();
+
+    if (!window.goShortDesktop) {
+      Object.entries(browserLabels).forEach(([id, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.browserApp = id;
+        button.disabled = true;
+        browserAppOptions.appendChild(button);
+      });
+      setBrowserAppStatus("browserAppsWebUnavailable");
+      return;
+    }
+
+    try {
+      const browserStates = await window.goShortDesktop.getAvailableBrowsers();
+      const installedBrowserIds = new Set(
+        browserStates.filter(browser => browser.installed).map(browser => browser.id)
+      );
+
+      Object.entries(browserLabels).forEach(([id, label]) => {
+        const installed = installedBrowserIds.has(id);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = installed
+          ? label
+          : `${label} (${translate("browserNotInstalled")})`;
+        button.dataset.browserApp = id;
+        button.disabled = !installed;
+        browserAppOptions.appendChild(button);
+      });
+
+      browserAppStatus.hidden = installedBrowserIds.size > 0;
+      if (browserAppStatus.hidden) {
+        browserAppStatus.removeAttribute("data-i18n");
+      } else {
+        setBrowserAppStatus("browserAppsNoneInstalled");
+      }
+    } catch (error) {
+      console.error("Could not detect installed browsers:", error);
+      Object.entries(browserLabels).forEach(([id, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.browserApp = id;
+        button.disabled = true;
+        browserAppOptions.appendChild(button);
+      });
+      setBrowserAppStatus("browserAppsDetectionFailed");
+    }
+  }
+
+  browserAppOptions.addEventListener("click", async event => {
+    const button = event.target.closest("[data-browser-app]");
+    if (!button) return;
+
+    browserDialog.close();
+    try {
+      await window.goShortDesktop.openInBrowser(
+        button.dataset.browserApp,
+        getSearchUrl(search.value.trim())
+      );
+    } catch (error) {
+      console.error("Could not open selected browser:", error);
+      alert(translate("browserLaunchFailed"));
+    }
+  });
+
+  loadAvailableBrowserApps();
+
+  search.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing || !search.value.trim()) return;
+
+    event.preventDefault();
+    window.open(getSearchUrl(search.value.trim()), "_blank", "noopener,noreferrer");
+  });
+
+  updateSearchEngineSelection();
+
+  document.querySelectorAll("section:last-of-type button").forEach(button => {
+    button.addEventListener("click", async () => {
+      const shortcut = button.querySelector("span").textContent;
+
+      try {
+        await navigator.clipboard.writeText(shortcut);
+        alert(translate("copied", { shortcut }));
+      } catch {
+        alert(translate("copyFailed"));
+      }
+    });
+  });
+const quickLaunchCards = document.querySelector("main section .cards");
+const addShortcutButton = document.querySelector("#addShortcut");
+const removeShortcutButton = document.querySelector("#removeShortcut");
+const shortcutStorageKey = "goshort-custom-shortcuts";
+let customShortcuts = JSON.parse(localStorage.getItem(shortcutStorageKey) || "[]");
+let shortcutDialogMode = "add";
+const shortcutDialog = document.querySelector("#shortcutDialog");
+const shortcutForm = document.querySelector("#shortcutForm");
+const shortcutDialogTitle = document.querySelector("#shortcutDialogTitle");
+const shortcutNameInput = document.querySelector("#shortcutName");
+const shortcutAddressInput = document.querySelector("#shortcutAddress");
+const shortcutAddressField = document.querySelector("#shortcutAddressField");
+const shortcutDialogError = document.querySelector("#shortcutDialogError");
+const submitShortcutButton = document.querySelector("#submitShortcut");
+
+function addCustomShortcut(shortcut) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = shortcut.name;
+  button.dataset.customShortcut = shortcut.name;
+  button.addEventListener("click", () => {
+    window.open(shortcut.url, "_blank", "noopener");
+  });
+  quickLaunchCards.insertBefore(button, addShortcutButton);
+}
+
+customShortcuts.forEach(addCustomShortcut);
+
+function openShortcutDialog(mode) {
+  shortcutDialogMode = mode;
+  const isAdding = mode === "add";
+  shortcutDialogTitle.dataset.i18n = isAdding ? "addShortcutTitle" : "removeShortcutTitle";
+  submitShortcutButton.dataset.i18n = isAdding ? "add" : "remove";
+  shortcutDialogTitle.textContent = translate(shortcutDialogTitle.dataset.i18n);
+  submitShortcutButton.textContent = translate(submitShortcutButton.dataset.i18n);
+  shortcutAddressField.hidden = !isAdding;
+  shortcutAddressInput.required = isAdding;
+  shortcutNameInput.placeholder = "";
+  shortcutAddressInput.placeholder = "example.com";
+  shortcutNameInput.value = "";
+  shortcutAddressInput.value = "";
+  shortcutDialogError.textContent = "";
+  shortcutDialog.showModal();
+  shortcutNameInput.focus();
+}
+
+function saveCustomShortcuts(shortcuts) {
+  try {
+    localStorage.setItem(shortcutStorageKey, JSON.stringify(shortcuts));
+    customShortcuts = shortcuts;
+    return true;
+  } catch (error) {
+    console.error("Could not save custom shortcuts:", error);
+    shortcutDialogError.textContent = translate("saveFailed");
+    return false;
+  }
+}
+
+addShortcutButton.addEventListener("click", () => openShortcutDialog("add"));
+removeShortcutButton.addEventListener("click", () => openShortcutDialog("remove"));
+document.querySelector("#closeShortcutDialog").addEventListener("click", () => shortcutDialog.close());
+document.querySelector("#cancelShortcutDialog").addEventListener("click", () => shortcutDialog.close());
+
+shortcutForm.addEventListener("submit", event => {
+  event.preventDefault();
+  shortcutDialogError.textContent = "";
+
+  const name = shortcutNameInput.value.trim();
+  if (!name) {
+    shortcutDialogError.textContent = translate("requiredName");
+    shortcutNameInput.focus();
+    return;
+  }
+
+  if (shortcutDialogMode === "remove") {
+    const wantedName = name.toLowerCase();
+    const index = customShortcuts.findIndex(
+      shortcut => shortcut.name.toLowerCase() === wantedName
+    );
+
+    if (index === -1) {
+      shortcutDialogError.textContent = translate("notFound");
+      shortcutNameInput.focus();
+      return;
+    }
+
+    const updatedShortcuts = customShortcuts.filter((_, shortcutIndex) => shortcutIndex !== index);
+    if (!saveCustomShortcuts(updatedShortcuts)) return;
+
+    const button = [...quickLaunchCards.querySelectorAll("button[data-custom-shortcut]")]
+      .find(item => item.dataset.customShortcut.toLowerCase() === wantedName);
+    button?.remove();
+    shortcutDialog.close();
+    return;
+  }
+
+  const enteredUrl = shortcutAddressInput.value.trim();
+  if (!enteredUrl) {
+    shortcutDialogError.textContent = translate("requiredAddress");
+    shortcutAddressInput.focus();
+    return;
+  }
+
+  let url;
+  try {
+    url = new URL(
+      /^https?:\/\//i.test(enteredUrl) ? enteredUrl : "https://" + enteredUrl
+    );
+  } catch {
+    shortcutDialogError.textContent = translate("invalidAddress");
+    shortcutAddressInput.focus();
+    return;
+  }
+
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    shortcutDialogError.textContent = translate("httpOnly");
+    shortcutAddressInput.focus();
+    return;
+  }
+
+  const shortcut = { name, url: url.href };
+  const updatedShortcuts = [...customShortcuts, shortcut];
+  if (!saveCustomShortcuts(updatedShortcuts)) return;
+
+  addCustomShortcut(shortcut);
+  shortcutDialog.close();
+});
+const extraSites = {
+  g: "https://www.google.com",
+  y: "https://www.youtube.com",
+  f: "https://www.facebook.com",
+  i: "https://www.instagram.com",
+  c: "https://chatgpt.com",
+  x: "https://x.com",
+  t: "https://www.tiktok.com",
+  w: "https://www.whatsapp.com",
+  d: "https://www.reddit.com",
+  k: "https://www.wikipedia.org",
+  a: "https://www.amazon.com",
+  e: "https://gemini.google.com",
+  n: "https://www.netflix.com",
+  
+  o: "https://outlook.live.com",
+  p: "https://www.primevideo.com",
+  l: "https://claude.ai",
+
+  q: "https://www.twitch.tv",
+  m: "https://www.microsoft.com",
+  u: "https://www.temu.com/",
+  r: "https://www.roblox.com",
+  b: "https://poki.com",
+  
+  z: "https://www.crazygames.com",
+  s: "https://www.chess.com",
+  "1": "https://www.coolmathgames.com",
+  "2": "https://bloxd.io",
+  "6": "https://open.spotify.com",
+  "3": "https://www.bilibili.com/",
+  "4": "https://www.apple.com/",
+  "5": "https://www.samsung.com/",
+  "7": "https://www.espn.com/",
+  "8": "https://www.canva.com/",
+  "9": "https://github.com/",
+  h: "https://weather.com/",
+  j: "https://time.com/"
+};
+
+document.addEventListener("keydown", event => {
+  if (!event.ctrlKey || !event.altKey || event.repeat) return;
+
+  const key = event.code.startsWith("Key")
+    ? event.code.slice(3).toLowerCase()
+    : event.code.startsWith("Digit")
+      ? event.code.slice(5)
+      : event.key.toLowerCase();
+  const url = extraSites[key];
+  if (!url) return;
+
+  event.preventDefault();
+  window.open(url, "_blank", "noopener");
+});
+</script> 
+</body>
+</html>
+
